@@ -4,21 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-/// <summary>
-/// Singleton. Slides a dialogue panel in from the top of the screen.
-///
-/// Unity setup:
-///   1. Canvas (Screen Space - Overlay)
-///      └── DialoguePanel  (RectTransform)
-///            Anchor preset: top-center  (anchor min/max X=0.5, Y=1)
-///            Pivot: (0.5, 1)  ← top-center pivot is critical
-///            Height: 160    Width: stretch or fixed
-///            ├── PortraitImage   (Image)
-///            ├── SpeakerNameText (TMP_Text)
-///            ├── DialogueText    (TMP_Text)
-///            └── ContinueHint   (TMP_Text  "[E] Continue")
-///   2. Attach DialogueManager to any GameObject, wire all slots below.
-/// </summary>
+
 public class DialogueManager : MonoBehaviour
 {
     public static DialogueManager Instance { get; private set; }
