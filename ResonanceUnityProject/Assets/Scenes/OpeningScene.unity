@@ -438,7 +438,7 @@ MonoBehaviour:
   heartbeatClip: {fileID: 8300000, guid: 04b1220981f95454aaa10ffa82d2a123, type: 3}
   whooshClip: {fileID: 8300000, guid: 2753139200296b24cb650b7abf587f10, type: 3}
   toneClip: {fileID: 0}
-  nextSceneName: Prisma_Test 3
+  nextSceneName: Gameplay 1
   dividerWidth: 200
 --- !u!4 &100560291
 Transform:
