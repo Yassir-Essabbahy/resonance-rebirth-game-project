@@ -100,6 +100,11 @@ public class WinLoseUI : MonoBehaviour
              "Leave blank to load build index 0.")]
     public string mainMenuSceneName = "MainMenu";
 
+    [Header("── Enemy Death (Victory) ───────────────")]
+public GameObject enemy;
+public float deathAnimDuration = 1.5f;
+public float enemyFadeDuration = 1.2f;
+
     // ═════════════════════════════════════════════════════════════════════════
     void Awake()
     {
@@ -151,8 +156,20 @@ public class WinLoseUI : MonoBehaviour
             yield return StartCoroutine(Flash(victoryFlash, Color.white, 0.90f, 0.35f));
 
         // 2. Fire character / enemy animations
-        characterAnimator?.SetTrigger(victoryTrigger);
-        enemyAnimator    ?.SetTrigger(enemyFallTrigger);
+// 2. Fire character animation
+characterAnimator?.SetTrigger(victoryTrigger);
+
+// 2.5 Enemy death + fade
+if (enemy != null)
+{
+    Animator anim = enemy.GetComponent<Animator>();
+    if (anim != null)
+        anim.SetTrigger("Death"); // make sure your animation trigger is EXACTLY "Death"
+
+    yield return new WaitForSecondsRealtime(deathAnimDuration);
+
+    yield return StartCoroutine(FadeOutEnemy());
+}
 
         // 3. Dark overlay fades in
         victoryGroup.gameObject.SetActive(true);
@@ -452,4 +469,35 @@ public class WinLoseUI : MonoBehaviour
         if (img == null) return;
         Color c = img.color; c.a = 0f; img.color = c;
     }
+
+    IEnumerator FadeOutEnemy()
+{
+    if (enemy == null) yield break;
+
+    Renderer[] renderers = enemy.GetComponentsInChildren<Renderer>();
+
+    float t = 0f;
+    while (t < enemyFadeDuration)
+    {
+        t += Time.unscaledDeltaTime;
+        float alpha = Mathf.Lerp(1f, 0f, t / enemyFadeDuration);
+
+        foreach (Renderer r in renderers)
+        {
+            foreach (Material mat in r.materials)
+            {
+                if (mat.HasProperty("_Color"))
+                {
+                    Color c = mat.color;
+                    c.a = alpha;
+                    mat.color = c;
+                }
+            }
+        }
+
+        yield return null;
+    }
+
+    enemy.SetActive(false);
+}
 }
