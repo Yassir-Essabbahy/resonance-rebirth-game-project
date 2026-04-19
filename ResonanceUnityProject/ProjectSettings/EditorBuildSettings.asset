@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/OpeningScene.unity
     guid: 2ffebca0fc35e1d41896e92020cead27
   - enabled: 1
-    path: Assets/Scenes/Prisma_Test 3.unity
+    path: Assets/Scenes/Gameplay.unity
     guid: 9b5da146959fd4c469e67c3730d0541e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
