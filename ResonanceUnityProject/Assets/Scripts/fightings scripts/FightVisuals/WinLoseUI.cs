@@ -137,13 +137,11 @@ public float enemyFadeDuration = 1.2f;
         StartCoroutine(LoadByIndex(SceneManager.GetActiveScene().buildIndex));
     }
 
-    public void OnMainMenu()
-    {
-        if (string.IsNullOrEmpty(mainMenuSceneName))
-            StartCoroutine(LoadByIndex(0));
-        else
-            StartCoroutine(LoadByName(mainMenuSceneName));
-    }
+public void OnMainMenu()
+{
+    PlayerPrefs.SetInt("PlayerWon", 1); // store result
+    StartCoroutine(LoadByName(mainMenuSceneName));
+}
 
     // ═════════════════════════════════════════════════════════════════════════
     //  Victory Sequence
@@ -151,6 +149,8 @@ public float enemyFadeDuration = 1.2f;
 
     IEnumerator VictorySequence(int perfects, int goods, int misses)
     {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         // 1. White screen flash
         if (victoryFlash != null)
             yield return StartCoroutine(Flash(victoryFlash, Color.white, 0.90f, 0.35f));
@@ -223,6 +223,8 @@ if (enemy != null)
 
     IEnumerator DefeatSequence()
     {
+                Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         // 1. Red screen flash
         if (defeatFlash != null)
             yield return StartCoroutine(Flash(defeatFlash,

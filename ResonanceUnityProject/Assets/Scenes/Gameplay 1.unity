@@ -112560,6 +112560,20 @@ MonoBehaviour:
   advanceKey: 101
   turnSpeed: 5
   flipFacing: 1
+--- !u!114 &1557101109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1557101101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 781be2a0706dd2f429d01fd81e34cf37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDeathOnReturn
+  deathAnimDuration: 4.78
+  fadeDuration: 1.2
 --- !u!1001 &1558486152
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -145595,6 +145609,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 43844c6237285a8479aebff761ed6360, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1557101105}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 43844c6237285a8479aebff761ed6360, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1557101109}
   m_SourcePrefab: {fileID: 100100000, guid: 43844c6237285a8479aebff761ed6360, type: 3}
 --- !u!1 &2012217013
 GameObject:

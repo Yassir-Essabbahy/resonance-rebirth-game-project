@@ -2990,7 +2990,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1328353203}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2124133925}
+        m_TargetAssemblyTypeName: WinLoseUI, Assembly-CSharp
+        m_MethodName: OnMainMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1328353203
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4016,7 +4028,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1982815263}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2124133925}
+        m_TargetAssemblyTypeName: WinLoseUI, Assembly-CSharp
+        m_MethodName: OnPlayAgain
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1982815263
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4521,7 +4545,10 @@ MonoBehaviour:
   enemyAnimator: {fileID: 6736704511439900275}
   enemyFallTrigger: Fall
   enemyWinTrigger: Win
-  mainMenuSceneName: MainMenu
+  mainMenuSceneName: Gameplay 1
+  enemy: {fileID: 0}
+  deathAnimDuration: 1.5
+  enemyFadeDuration: 1.2
 --- !u!1 &2139105152
 GameObject:
   m_ObjectHideFlags: 0
