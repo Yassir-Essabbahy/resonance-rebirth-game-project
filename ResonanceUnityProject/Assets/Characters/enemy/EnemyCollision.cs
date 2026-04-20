@@ -35,6 +35,9 @@ public class EnemyCollision : MonoBehaviour
 {
     // ── Inspector fields ───────────────────────────────────────────────────────
 
+        [Header("Unique Identification")]
+public string enemyID;
+
     [Header("Fight Scene")]
     [Tooltip("Exact name of your fight scene (must be in Build Settings).")]
     public string fightSceneName = "FightScene1";
@@ -117,12 +120,34 @@ public class EnemyCollision : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        EnemyDeathOnReturn death = GetComponent<EnemyDeathOnReturn>();
+if (death != null && death.IsDying())
+    return;
         if (triggered) return;
         if (!other.CompareTag("Player")) return;
 
         triggered       = true;
-        playerMovement   = other.GetComponent<PlayerMovementRB_AAA>();
+
+            // --- SAVE PLAYER POSITION ---
+    // Save X, Y, and Z separately because PlayerPrefs doesn't support Vector3
+            PlayerPrefs.SetFloat("PlayerResX", other.transform.position.x);
+            PlayerPrefs.SetFloat("PlayerResY", other.transform.position.y);
+            PlayerPrefs.SetFloat("PlayerResZ", other.transform.position.z);
+            PlayerPrefs.SetFloat("PlayerResRotY", other.transform.rotation.eulerAngles.y);
+
+            PlayerPrefs.SetString("LastEncounteredEnemy", enemyID);
+            PlayerPrefs.Save(); // MUST happen BEFORE anything else
+
+            playerMovement = other.GetComponent<PlayerMovementRB_AAA>();
+            playerMovement.enabled = false;
+
+        if (playerMovement.animator != null)
+        {
+            playerMovement.animator.SetFloat("Speed", 0);
+            playerMovement.animator.SetBool("talking", true);
+        }
         playerMovement.enabled = false; // disable player movement during dialogue
+
         playerTransform = other.transform;
         StartCoroutine(BeginEncounter());
         animator.SetBool("isTalking", true);
@@ -253,4 +278,10 @@ public class EnemyCollision : MonoBehaviour
         Gizmos.color = new Color(1f, 0.15f, 0.15f, 0.25f);
         Gizmos.DrawSphere(transform.position, 1.5f);
     }
+}
+
+public static class GameSessionData
+{
+    // This list lives in RAM. It clears when you close the game.
+    public static System.Collections.Generic.HashSet<string> DefeatedEnemies = new System.Collections.Generic.HashSet<string>();
 }

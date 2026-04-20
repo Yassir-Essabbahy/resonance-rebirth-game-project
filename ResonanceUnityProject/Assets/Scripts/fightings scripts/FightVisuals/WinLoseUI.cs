@@ -100,11 +100,6 @@ public class WinLoseUI : MonoBehaviour
              "Leave blank to load build index 0.")]
     public string mainMenuSceneName = "MainMenu";
 
-    [Header("── Enemy Death (Victory) ───────────────")]
-public GameObject enemy;
-public float deathAnimDuration = 1.5f;
-public float enemyFadeDuration = 1.2f;
-
     // ═════════════════════════════════════════════════════════════════════════
     void Awake()
     {
@@ -137,11 +132,13 @@ public float enemyFadeDuration = 1.2f;
         StartCoroutine(LoadByIndex(SceneManager.GetActiveScene().buildIndex));
     }
 
-public void OnMainMenu()
-{
-    PlayerPrefs.SetInt("PlayerWon", 1); // store result
-    StartCoroutine(LoadByName(mainMenuSceneName));
-}
+    public void OnMainMenu()
+    {
+        if (string.IsNullOrEmpty(mainMenuSceneName))
+            StartCoroutine(LoadByIndex(0));
+        else
+            StartCoroutine(LoadByName(mainMenuSceneName));
+    }
 
     // ═════════════════════════════════════════════════════════════════════════
     //  Victory Sequence
@@ -156,20 +153,8 @@ public void OnMainMenu()
             yield return StartCoroutine(Flash(victoryFlash, Color.white, 0.90f, 0.35f));
 
         // 2. Fire character / enemy animations
-// 2. Fire character animation
-characterAnimator?.SetTrigger(victoryTrigger);
-
-// 2.5 Enemy death + fade
-if (enemy != null)
-{
-    Animator anim = enemy.GetComponent<Animator>();
-    if (anim != null)
-        anim.SetTrigger("Death"); // make sure your animation trigger is EXACTLY "Death"
-
-    yield return new WaitForSecondsRealtime(deathAnimDuration);
-
-    yield return StartCoroutine(FadeOutEnemy());
-}
+        characterAnimator?.SetTrigger(victoryTrigger);
+        enemyAnimator    ?.SetTrigger(enemyFallTrigger);
 
         // 3. Dark overlay fades in
         victoryGroup.gameObject.SetActive(true);
@@ -223,8 +208,9 @@ if (enemy != null)
 
     IEnumerator DefeatSequence()
     {
-                Cursor.lockState = CursorLockMode.None;
+        Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
         // 1. Red screen flash
         if (defeatFlash != null)
             yield return StartCoroutine(Flash(defeatFlash,
@@ -447,6 +433,8 @@ if (enemy != null)
     {
         yield return new WaitForSecondsRealtime(0.35f);
         Time.timeScale = 1f;                   // ← critical: unfreeze before load
+        PlayerPrefs.SetInt("PlayerWon", 1);    // ← tells EnemyDeathOnReturn to kill the enemy
+        PlayerPrefs.Save();
         SceneManager.LoadScene(sceneName);
     }
 
@@ -471,35 +459,4 @@ if (enemy != null)
         if (img == null) return;
         Color c = img.color; c.a = 0f; img.color = c;
     }
-
-    IEnumerator FadeOutEnemy()
-{
-    if (enemy == null) yield break;
-
-    Renderer[] renderers = enemy.GetComponentsInChildren<Renderer>();
-
-    float t = 0f;
-    while (t < enemyFadeDuration)
-    {
-        t += Time.unscaledDeltaTime;
-        float alpha = Mathf.Lerp(1f, 0f, t / enemyFadeDuration);
-
-        foreach (Renderer r in renderers)
-        {
-            foreach (Material mat in r.materials)
-            {
-                if (mat.HasProperty("_Color"))
-                {
-                    Color c = mat.color;
-                    c.a = alpha;
-                    mat.color = c;
-                }
-            }
-        }
-
-        yield return null;
-    }
-
-    enemy.SetActive(false);
-}
 }

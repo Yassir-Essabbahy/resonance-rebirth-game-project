@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 [RequireComponent(typeof(Rigidbody), typeof(CapsuleCollider))]
 public class PlayerMovementRB_AAA : MonoBehaviour
@@ -27,7 +28,7 @@ public class PlayerMovementRB_AAA : MonoBehaviour
     [SerializeField] private Transform cameraTransform;
 
     [Header("Animation")]
-    [SerializeField] private Animator animator;           
+    [SerializeField] public Animator animator;           
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
 
     private Rigidbody rb;
@@ -45,12 +46,31 @@ public class PlayerMovementRB_AAA : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
     }
 
-    private void Start()
+IEnumerator Start()
+{
+    yield return new WaitForFixedUpdate(); // IMPORTANT (not just 1 frame)
+
+    if (PlayerPrefs.HasKey("PlayerResX"))
     {
-        // bash tkhbi cursor
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        float x = PlayerPrefs.GetFloat("PlayerResX");
+        float y = PlayerPrefs.GetFloat("PlayerResY");
+        float z = PlayerPrefs.GetFloat("PlayerResZ");
+        float rotY = PlayerPrefs.GetFloat("PlayerResRotY");
+
+        Vector3 pos = new Vector3(x, y, z);
+
+        rb.position = pos;
+        rb.rotation = Quaternion.Euler(0, rotY, 0);
+
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+
+        PlayerPrefs.DeleteKey("PlayerResX");
+        PlayerPrefs.DeleteKey("PlayerResY");
+        PlayerPrefs.DeleteKey("PlayerResZ");
+        PlayerPrefs.DeleteKey("PlayerResRotY");
     }
+}
 
     private void Update()
     {
