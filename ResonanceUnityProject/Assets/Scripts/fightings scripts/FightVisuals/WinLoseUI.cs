@@ -146,6 +146,8 @@ public class WinLoseUI : MonoBehaviour
 
     IEnumerator VictorySequence(int perfects, int goods, int misses)
     {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         // 1. White screen flash
         if (victoryFlash != null)
             yield return StartCoroutine(Flash(victoryFlash, Color.white, 0.90f, 0.35f));
@@ -206,6 +208,9 @@ public class WinLoseUI : MonoBehaviour
 
     IEnumerator DefeatSequence()
     {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
         // 1. Red screen flash
         if (defeatFlash != null)
             yield return StartCoroutine(Flash(defeatFlash,
@@ -428,6 +433,8 @@ public class WinLoseUI : MonoBehaviour
     {
         yield return new WaitForSecondsRealtime(0.35f);
         Time.timeScale = 1f;                   // ← critical: unfreeze before load
+        PlayerPrefs.SetInt("PlayerWon", 1);    // ← tells EnemyDeathOnReturn to kill the enemy
+        PlayerPrefs.Save();
         SceneManager.LoadScene(sceneName);
     }
 
