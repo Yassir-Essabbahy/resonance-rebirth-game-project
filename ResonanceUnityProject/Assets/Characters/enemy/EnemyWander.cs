@@ -58,16 +58,34 @@ public class EnemyWander : MonoBehaviour
     private Coroutine wanderRoutine;
 
     // ══════════════════════════════════════════════════════════════════════════
-    void Start()
+void Start()
+{
+    if (!string.IsNullOrEmpty(GetComponent<EnemyCollision>()?.enemyID))
     {
-        startPos = transform.position;
-        bobPhase = Random.Range(0f, Mathf.PI * 2f);
+        string id = GetComponent<EnemyCollision>().enemyID;
 
-        if (waypoints != null && waypoints.Length > 0)
-            wanderRoutine = StartCoroutine(WanderLoop());
-        if (animator == null)
-            animator = GetComponentInChildren<Animator>();
+        if (PlayerPrefs.HasKey("EnemyResX_" + id))
+        {
+            float x = PlayerPrefs.GetFloat("EnemyResX_" + id);
+            float y = PlayerPrefs.GetFloat("EnemyResY_" + id);
+            float z = PlayerPrefs.GetFloat("EnemyResZ_" + id);
+            float rotY = PlayerPrefs.GetFloat("EnemyResRotY_" + id);
+
+            transform.position = new Vector3(x, y, z);
+            transform.rotation = Quaternion.Euler(0, rotY, 0);
+        }
     }
+
+    // your existing code below
+    startPos = transform.position;
+    bobPhase = Random.Range(0f, Mathf.PI * 2f);
+
+    if (waypoints != null && waypoints.Length > 0)
+        wanderRoutine = StartCoroutine(WanderLoop());
+
+    if (animator == null)
+        animator = GetComponentInChildren<Animator>();
+}
 
     void Update()
     {
@@ -138,7 +156,7 @@ public class EnemyWander : MonoBehaviour
                 Vector3 pos = transform.position;
                 pos.y       = startPos.y;
                 transform.position = pos;
-                startPos    = pos; // update so bob anchors here
+                // startPos    = pos; // update so bob anchors here
 
                 // Smooth rotation to face direction of travel
                 if (dir.sqrMagnitude > 0.001f)
