@@ -14,7 +14,7 @@ public class PlayerMovementRB_AAA : MonoBehaviour
 
     [SerializeField] private float acceleration = 30f;
 
-[SerializeField] private float walkSpeed = 2.99f;
+[SerializeField] private float walkSpeed = 3f;
 [SerializeField] private float runSpeed = 7f;
     [SerializeField, Range(0f, 1f)] private float airControl = 0.35f;
 
@@ -153,9 +153,11 @@ Vector3 targetVelXZ = moveDir * currentSpeed;
         {
             rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
             rb.AddForce(Vector3.up * jumpImpulse, ForceMode.Impulse);
+            animator.SetBool("IsJumping", true);
         }
 
         jumpQueued = false;
+        animator.SetBool("IsJumping", !grounded);
 
         // katmne3 rotat likayji men collision
         rb.angularVelocity = Vector3.zero;

@@ -52636,8 +52636,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementRB_AAA
   moveAction: {fileID: 760860742752242331, guid: 194ee68b59e4ca84883db213815f9ad7, type: 3}
   jumpAction: {fileID: -3146249325826715044, guid: 194ee68b59e4ca84883db213815f9ad7, type: 3}
-  moveSpeed: 6
+  sprintAction: {fileID: 0}
   acceleration: 30
+  walkSpeed: 3
+  runSpeed: 7
   airControl: 0.35
   visual: {fileID: 0}
   turnSpeed: 18
@@ -59773,7 +59775,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 45
+  field of view: 38.1
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -59800,7 +59802,7 @@ Transform:
   m_GameObject: {fileID: 788165779}
   serializedVersion: 2
   m_LocalRotation: {x: 0.22022171, y: -0.000000041112138, z: 0.000000009281651, w: 0.97544986}
-  m_LocalPosition: {x: -0.1, y: 2.96, z: -84.18}
+  m_LocalPosition: {x: -0.1, y: 4.37, z: -84.18}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -81497,7 +81499,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a188185e950ba14f9426b0513e2f567, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.9995066
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a188185e950ba14f9426b0513e2f567, type: 3}
       propertyPath: m_LocalRotation.x
@@ -81505,7 +81507,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a188185e950ba14f9426b0513e2f567, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0.03141073
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a188185e950ba14f9426b0513e2f567, type: 3}
       propertyPath: m_LocalRotation.z
@@ -81517,7 +81519,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a188185e950ba14f9426b0513e2f567, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: -3.6
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a188185e950ba14f9426b0513e2f567, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -81525,15 +81527,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 8a188185e950ba14f9426b0513e2f567, type: 3}
       propertyPath: m_Name
-      value: T-Pose
+      value: character
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 8a188185e950ba14f9426b0513e2f567, type: 3}
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 59cbf87889c4c5643b62ff23d76d679c, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 8a188185e950ba14f9426b0513e2f567, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8a188185e950ba14f9426b0513e2f567, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1375391851}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8a188185e950ba14f9426b0513e2f567, type: 3}
 --- !u!1001 &1084507547
@@ -85124,7 +85133,7 @@ Transform:
   m_GameObject: {fileID: 1135378897}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -13.31}
+  m_LocalPosition: {x: 0.97, y: 0, z: -13.31}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -96976,9 +96985,9 @@ MonoBehaviour:
   enemyID: enemy2
   fightSceneName: fightScene 1
   dialogueLines:
-  - sir t9awwad Ach baghi?
-  - rwa7 nikmok rwa7
-  - mabghitix trwa7? aji txt7
+  - what do you want
+  - come here
+  - u dont wanna go? ok!
   enemyName: Shadow Wraith
   dialoguePanel: {fileID: 1996633440}
   nameText: {fileID: 1625353173}
@@ -101909,6 +101918,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5202341895802565206, guid: 6dff1a1f8c6e84f489ab2741db2baa4f, type: 3}
   m_PrefabInstance: {fileID: 1373691068}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1375391850
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1375391851}
+  m_Layer: 0
+  m_Name: chest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1375391851
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1375391850}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.41, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1412415807}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1377944421
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -106158,11 +106198,11 @@ MonoBehaviour:
   m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
-    TrackingTarget: {fileID: 8898627327266079488}
+    TrackingTarget: {fileID: 1375391851}
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 45
+    FieldOfView: 38.1
     OrthographicSize: 5
     NearClipPlane: 0.3
     FarClipPlane: 1000
@@ -106190,7 +106230,7 @@ Transform:
   m_GameObject: {fileID: 1443101141}
   serializedVersion: 2
   m_LocalRotation: {x: 0.2202217, y: -0.000000041112134, z: 0.00000000928165, w: 0.97544986}
-  m_LocalPosition: {x: -0.1, y: 2.96, z: -84.18}
+  m_LocalPosition: {x: -0.1, y: 4.37, z: -84.18}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -113984,9 +114024,9 @@ MonoBehaviour:
   enemyID: enemy1
   fightSceneName: fightScene 1
   dialogueLines:
-  - sir t9awwad Ach baghi?
-  - rwa7 nikmok rwa7
-  - mabghitix trwa7? aji txt7
+  - souuuuund
+  - i can smell ... Sound
+  - Here you are!
   enemyName: Shadow Wraith
   dialoguePanel: {fileID: 1996633440}
   nameText: {fileID: 1625353173}
@@ -138607,8 +138647,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementRB_AAA
   moveAction: {fileID: 760860742752242331, guid: 194ee68b59e4ca84883db213815f9ad7, type: 3}
   jumpAction: {fileID: -3146249325826715044, guid: 194ee68b59e4ca84883db213815f9ad7, type: 3}
-  moveSpeed: 6
+  sprintAction: {fileID: 0}
   acceleration: 30
+  walkSpeed: 3
+  runSpeed: 7
   airControl: 0.35
   visual: {fileID: 0}
   turnSpeed: 18
@@ -141836,9 +141878,9 @@ MonoBehaviour:
   enemyID: enemy4
   fightSceneName: fightScene 1
   dialogueLines:
-  - sir t9awwad Ach baghi?
-  - rwa7 nikmok rwa7
-  - mabghitix trwa7? aji txt7
+  - what do you want
+  - come here
+  - u dont wanna go? ok!
   enemyName: Shadow Wraith
   dialoguePanel: {fileID: 1996633440}
   nameText: {fileID: 1625353173}
@@ -147463,7 +147505,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 43844c6237285a8479aebff761ed6360, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.085426316
+      value: -0.09
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 43844c6237285a8479aebff761ed6360, type: 3}
       propertyPath: m_LocalPosition.y
@@ -147471,7 +147513,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 43844c6237285a8479aebff761ed6360, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -88.89
+      value: -97.67
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 43844c6237285a8479aebff761ed6360, type: 3}
       propertyPath: m_LocalRotation.w
@@ -147914,9 +147956,9 @@ MonoBehaviour:
   enemyID: enemy3
   fightSceneName: fightScene 1
   dialogueLines:
-  - sir t9awwad Ach baghi?
-  - rwa7 nikmok rwa7
-  - mabghitix trwa7? aji txt7
+  - what do you want
+  - come here
+  - u dont wanna go? ok!
   enemyName: Shadow Wraith
   dialoguePanel: {fileID: 1996633440}
   nameText: {fileID: 1625353173}
@@ -151898,9 +151940,9 @@ MonoBehaviour:
   enemyID: enemy5
   fightSceneName: fightScene 1
   dialogueLines:
-  - sir t9awwad Ach baghi?
-  - rwa7 nikmok rwa7
-  - mabghitix trwa7? aji txt7
+  - what do you want
+  - come here
+  - u dont wanna go? ok!
   enemyName: Shadow Wraith
   dialoguePanel: {fileID: 1996633440}
   nameText: {fileID: 1625353173}
@@ -156163,8 +156205,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementRB_AAA
   moveAction: {fileID: 760860742752242331, guid: 194ee68b59e4ca84883db213815f9ad7, type: 3}
   jumpAction: {fileID: -3146249325826715044, guid: 194ee68b59e4ca84883db213815f9ad7, type: 3}
-  moveSpeed: 3
+  sprintAction: {fileID: 2671502618250182535, guid: 194ee68b59e4ca84883db213815f9ad7, type: 3}
   acceleration: 30
+  walkSpeed: 3
+  runSpeed: 7
   airControl: 0.35
   visual: {fileID: 0}
   turnSpeed: 18

@@ -233,7 +233,13 @@ if (death != null && death.IsDying())
         if (dialoguePanel != null) dialoguePanel.SetActive(false);
 
         // Brief pause before scene load
-        yield return new WaitForSeconds(fightTransitionDelay);
+        yield return new WaitForSeconds(fightTransitionDelay);  
+        
+            PlayerPrefs.SetFloat("EnemyResX_" + enemyID, transform.position.x);
+PlayerPrefs.SetFloat("EnemyResY_" + enemyID, transform.position.y);
+PlayerPrefs.SetFloat("EnemyResZ_" + enemyID, transform.position.z);
+PlayerPrefs.SetFloat("EnemyResRotY_" + enemyID, transform.eulerAngles.y);
+PlayerPrefs.Save();
 
         // Load fight scene
         SceneManager.LoadScene(fightSceneName);
