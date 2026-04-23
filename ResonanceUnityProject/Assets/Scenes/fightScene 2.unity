@@ -961,6 +961,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 238486400}
   m_CullTransparentMesh: 1
+--- !u!1 &286682597
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 286682599}
+  - component: {fileID: 286682598}
+  m_Layer: 0
+  m_Name: RhythmChart_FeelInvincible
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &286682598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286682597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0d7f0fc43931c34982e9f3f17ad21e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RhythmChart_FeelInvincible
+--- !u!4 &286682599
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286682597}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.36679, y: -0.06496, z: -74.60283}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &322938911
 GameObject:
   m_ObjectHideFlags: 0
@@ -2836,48 +2880,14 @@ MonoBehaviour:
   - {fileID: 1496656337319283289}
   - {fileID: 3813363330302256020}
   - {fileID: 3457949664480531505}
-  chart:
-  - laneIndex: 0
-    hitTime: 1.76
-  - laneIndex: 2
-    hitTime: 2.88
-  - laneIndex: 0
-    hitTime: 3.55
-  - laneIndex: 1
-    hitTime: 4.23
-  - laneIndex: 3
-    hitTime: 4.91
-  - laneIndex: 2
-    hitTime: 5.41
-  - laneIndex: 2
-    hitTime: 6.13
-  - laneIndex: 1
-    hitTime: 6.64
-  - laneIndex: 2
-    hitTime: 7.13
-  - laneIndex: 0
-    hitTime: 7.64
-  - laneIndex: 1
-    hitTime: 8.36
-  - laneIndex: 0
-    hitTime: 8.91
-  - laneIndex: 3
-    hitTime: 9.45
-  - laneIndex: 2
-    hitTime: 9.86
-  - laneIndex: 0
-    hitTime: 9.92
-  - laneIndex: 1
-    hitTime: 10.65
-  - laneIndex: 3
-    hitTime: 11.06
-  - laneIndex: 1
-    hitTime: 11.65
-  - laneIndex: 2
-    hitTime: 12
-  songTimer: 19.45
+  chart: []
+  songTimer: 19.57
   playOnStart: 1
   noteTravelTime: 1.5
+  maxMisses: 10
+  musicSource: {fileID: 0}
+  winLoseUI: {fileID: 0}
+  missCount: 0
 --- !u!4 &1270964029
 Transform:
   m_ObjectHideFlags: 0
@@ -7074,3 +7084,4 @@ SceneRoots:
   - {fileID: 4605230594167053879}
   - {fileID: 503226701}
   - {fileID: 10264475}
+  - {fileID: 286682599}
