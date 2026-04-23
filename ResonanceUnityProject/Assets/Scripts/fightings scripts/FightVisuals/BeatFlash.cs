@@ -1,18 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// Attach to a full-screen Canvas Image behind everything else.
-/// Set the Image color to whatever you want the flash tint to be (e.g. white or warm yellow).
-/// Set Image alpha to 0 in the Inspector — this script drives it entirely.
-///
-/// Setup:
-///   1. Create a UI Image, stretch it to fill the whole canvas (anchor: stretch/stretch)
-///   2. Set it as the FIRST child of your canvas so it renders behind everything
-///   3. Set its color to white (or a subtle warm tint)
-///   4. Attach this script
-///   5. Match BPM to your song
-/// </summary>
+
 public class BeatFlash : MonoBehaviour
 {
     [Header("Rhythm")]
