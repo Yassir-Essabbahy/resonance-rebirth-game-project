@@ -10,8 +10,12 @@ public class PlayerMovementRB_AAA : MonoBehaviour
     [SerializeField] private InputActionReference jumpAction; 
 
     [Header("Movement")]
-    [SerializeField] private float moveSpeed = 6f;
+[SerializeField] private InputActionReference sprintAction;
+
     [SerializeField] private float acceleration = 30f;
+
+[SerializeField] private float walkSpeed = 2.99f;
+[SerializeField] private float runSpeed = 7f;
     [SerializeField, Range(0f, 1f)] private float airControl = 0.35f;
 
     [Header("Rotation")]
@@ -83,6 +87,7 @@ IEnumerator Start()
 
     private void OnEnable()
     {
+        if (sprintAction != null) sprintAction.action.Enable();
         if (moveAction != null) moveAction.action.Enable();
 
         if (jumpAction != null)
@@ -94,6 +99,7 @@ IEnumerator Start()
 
     private void OnDisable()
     {
+        if (sprintAction != null) sprintAction.action.Disable();
         if (jumpAction != null)
             jumpAction.action.performed -= OnJumpPerformed;
 
@@ -117,8 +123,11 @@ IEnumerator Start()
 
         Vector3 currentVel = rb.linearVelocity;
 
-        Vector3 targetVelXZ = moveDir * moveSpeed;
+bool isSprinting = sprintAction != null && sprintAction.action.IsPressed();
 
+float currentSpeed = isSprinting ? runSpeed : walkSpeed;
+
+Vector3 targetVelXZ = moveDir * currentSpeed;
         Vector3 desiredVel = new Vector3(targetVelXZ.x, currentVel.y, targetVelXZ.z);
         
         float maxDelta = acceleration * control * Time.fixedDeltaTime;
