@@ -2857,27 +2857,13 @@ MonoBehaviour:
     hitTime: 7.13
   - laneIndex: 0
     hitTime: 7.64
-  - laneIndex: 1
-    hitTime: 8.36
-  - laneIndex: 0
-    hitTime: 8.91
-  - laneIndex: 3
-    hitTime: 9.45
-  - laneIndex: 2
-    hitTime: 9.86
-  - laneIndex: 0
-    hitTime: 9.92
-  - laneIndex: 1
-    hitTime: 10.65
-  - laneIndex: 3
-    hitTime: 11.06
-  - laneIndex: 1
-    hitTime: 11.65
-  - laneIndex: 2
-    hitTime: 12
   songTimer: 19.45
   playOnStart: 1
   noteTravelTime: 1.5
+  maxMisses: 10
+  musicSource: {fileID: 0}
+  winLoseUI: {fileID: 0}
+  missCount: 0
 --- !u!4 &1270964029
 Transform:
   m_ObjectHideFlags: 0
@@ -4546,9 +4532,6 @@ MonoBehaviour:
   enemyFallTrigger: Fall
   enemyWinTrigger: Win
   mainMenuSceneName: Gameplay 1
-  enemy: {fileID: 0}
-  deathAnimDuration: 1.5
-  enemyFadeDuration: 1.2
 --- !u!1 &2139105152
 GameObject:
   m_ObjectHideFlags: 0

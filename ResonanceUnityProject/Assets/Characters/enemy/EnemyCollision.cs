@@ -36,6 +36,7 @@ public class EnemyCollision : MonoBehaviour
     // ── Inspector fields ───────────────────────────────────────────────────────
 
         [Header("Unique Identification")]
+        public PlayerSpawnManager player;
 public string enemyID;
 
     [Header("Fight Scene")]
@@ -240,6 +241,7 @@ PlayerPrefs.SetFloat("EnemyResY_" + enemyID, transform.position.y);
 PlayerPrefs.SetFloat("EnemyResZ_" + enemyID, transform.position.z);
 PlayerPrefs.SetFloat("EnemyResRotY_" + enemyID, transform.eulerAngles.y);
 PlayerPrefs.Save();
+    PlayerSpawnManager.SavePreFightPosition(player.transform.position);
 
         // Load fight scene
         SceneManager.LoadScene(fightSceneName);
