@@ -21,7 +21,7 @@ public class StoryManager : MonoBehaviour
     // ── Story flag constants — use these everywhere ───────────────────────────
     public const string FLAG_INTRO_DONE    = "intro_done";
     public const string FLAG_FIGHT1_WON   = "fight1_won";
-    public const string FLAG_NPC2_SPOKEN  = "npc1_spoken";
+    public const string FLAG_NPC2_SPOKEN  = "npc2_spoken";
     public const string FLAG_FIGHT2_WON   = "fight2_won";
     public const string FLAG_GAME_COMPLETE = "game_complete";
 
